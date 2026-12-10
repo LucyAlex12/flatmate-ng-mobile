@@ -13,6 +13,8 @@ export const MOVE_IN_OPTIONS = ['Right away', 'Within a month', '1 to 3 months',
 
 export const GENDER_PREFS = ['Any', 'Female only', 'Male only'];
 
+export const ACCOMMODATION_OPTIONS = ['Flat', 'Self-contained', 'Shared apartment', 'Room'];
+
 export const AGE_RANGES = ['18-24', '25-30', '31-35', '36-40', '41+'];
 
 
