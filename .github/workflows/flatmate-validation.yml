@@ -1,0 +1,29 @@
+name: FlatMate validation
+
+on:
+  push:
+    branches:
+      - fix/persistence-and-api-integration
+  pull_request:
+    branches:
+      - main
+      - fix/persistence-and-api-integration
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies and generate lockfile
+        run: npm install --no-audit --no-fund
+      - name: TypeScript check
+        run: npx tsc --noEmit
+      - name: Expo dependency diagnostics
+        run: npx expo-doctor
+      - name: Export web bundle
+        run: npx expo export --platform web

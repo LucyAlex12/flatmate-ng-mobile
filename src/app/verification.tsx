@@ -7,7 +7,6 @@ import { Screen } from '@/components/Screen';
 import { StepHeader } from '@/components/StepHeader';
 import { Colors } from '@/constants/brand';
 import { resendCode, verifyCode } from '@/lib/api';
-import { MOCK_OTP, USE_MOCK_SERVER } from '@/lib/config';
 import { useSession } from '@/lib/session';
 
 const CODE_LENGTH = 6;
@@ -75,7 +74,7 @@ export default function VerificationScreen() {
 
   return (
     <Screen footer={<Button title="Verify" onPress={() => onVerify(code)} disabled={code.length !== CODE_LENGTH} loading={busy} />}>
-      <StepHeader title="Check your email" subtitle={`We sent a 6-digit code to ${email || 'your email'}.`} />
+      <StepHeader title="Check your email" subtitle={`Check ${email || 'your email'} for a 6-digit code, or tap the confirmation link in the email.`} />
 
       {/* EXPLAIN: the six boxes are just decoration. One hidden TextInput holds the real
           text, and the boxes draw its characters. That gives paste support and a number pad
@@ -109,8 +108,6 @@ export default function VerificationScreen() {
         </Pressable>
       )}
 
-      {/* Only shown while testing with the fake server. */}
-      {USE_MOCK_SERVER ? <Text style={styles.devHint}>Testing: the code is {MOCK_OTP}</Text> : null}
     </Screen>
   );
 }
@@ -133,5 +130,4 @@ const styles = StyleSheet.create({
   error: { color: Colors.error, fontSize: 14, textAlign: 'center' },
   muted: { color: Colors.muted, textAlign: 'center' },
   link: { color: Colors.primary, textAlign: 'center', fontWeight: '600', fontSize: 16 },
-  devHint: { color: Colors.muted, textAlign: 'center', fontSize: 12, marginTop: 16 },
 });

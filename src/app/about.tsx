@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/Button';
+import { ChoiceGroup } from '@/components/ChoiceGroup';
 import { Screen } from '@/components/Screen';
 import { StepHeader } from '@/components/StepHeader';
 import { Colors } from '@/constants/brand';
@@ -21,6 +22,8 @@ export default function AboutScreen() {
 
   const [photos, setPhotos] = useState<string[]>(session.photos);
   const [bio, setBio] = useState(session.bio);
+  const [age, setAge] = useState('');
+  const [gender, setGender] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -52,6 +55,10 @@ export default function AboutScreen() {
   }
 
   async function onFinish() {
+    if (age && (Number(age) < 18 || Number(age) > 100)) {
+      setError('Enter an age between 18 and 100, or leave it blank.');
+      return;
+    }
     if (photos.length === 0) {
       setError('Add at least one photo so people can see you.');
       return;
@@ -59,7 +66,7 @@ export default function AboutScreen() {
     setBusy(true);
     setError(null);
     try {
-      await saveProfile({ photos, bio: bio.trim() });
+      await saveProfile({ photos, bio: bio.trim(), age: age ? Number(age) : undefined, gender: gender || undefined });
       session.update({ photos, bio: bio.trim(), onboarded: true });
       // After setup (open the All Set screen), Back must NOT return to the setup screens, so clear the stack first.
       resetTo(router, '/all-set');
@@ -96,6 +103,9 @@ export default function AboutScreen() {
       </View>
       <Text style={styles.hint}>Tap a photo to remove it.</Text>
 
+      <Text style={styles.label}>A little more about you (optional)</Text>
+      <TextInput value={age} onChangeText={(value) => setAge(value.replace(/[^0-9]/g, '').slice(0, 3))} keyboardType="number-pad" placeholder="Your age" placeholderTextColor={Colors.muted} style={styles.ageInput} />
+      <ChoiceGroup label="Gender" options={['Female', 'Male', 'Other', 'Prefer not to say']} value={gender} onChange={setGender} />
       <Text style={styles.label}>About you</Text>
       <TextInput
         value={bio}
@@ -147,6 +157,7 @@ const styles = StyleSheet.create({
   },
   hint: { color: Colors.muted, fontSize: 13 },
   label: { fontSize: 16, fontWeight: '600', color: Colors.heading, marginTop: 8 },
+  ageInput: { borderWidth: 1, borderColor: Colors.softBorder, borderRadius: 12, padding: 14, color: Colors.text, backgroundColor: Colors.background },
   bio: {
     minHeight: 120,
     borderWidth: 1,

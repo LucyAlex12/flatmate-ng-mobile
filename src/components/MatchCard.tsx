@@ -36,7 +36,7 @@ export function MatchCard({ match, onPress, liked, onToggleLike }: Props) {
 
       <View style={styles.body}>
         <Text style={styles.name} numberOfLines={1}>
-          {match.name}, {match.age}
+          {match.name}, {match.age > 0 ? match.age : 'Age not shared'}
         </Text>
         <Pill text={match.area} />
         <Pill text={`${short(match.budgetMin)} - ${short(match.budgetMax)}`} />

@@ -189,7 +189,7 @@ export default function MatchDetailScreen() {
 
       <View style={styles.nameRow}>
         <Text style={styles.name}>
-          {match.name} ({match.gender === 'Female' ? 'F' : 'M'}), {match.age}
+          {match.name} ({match.gender === 'Female' ? 'F' : match.gender === 'Male' ? 'M' : 'Other'}), {match.age > 0 ? match.age : 'Age not shared'}
         </Text>
       </View>
       <View style={styles.pills}>

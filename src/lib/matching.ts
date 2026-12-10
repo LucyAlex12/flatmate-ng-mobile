@@ -98,7 +98,7 @@ export function scoreMatch(person: Person, seeker: Seeker): Match {
 
   // Deal-breakers. EXPLAIN: a weighted average can hide a serious clash (great budget,
   // great area, but he smokes in your room). These rules cap the total so that cannot happen.
-  if (prefs?.ageRange && !ageInRange(person.age, prefs.ageRange)) {
+  if (prefs?.ageRange && person.age > 0 && !ageInRange(person.age, prefs.ageRange)) {
     total -= 8;
     warnings.push(`Age ${person.age} is outside your range (${prefs.ageRange}).`);
   }

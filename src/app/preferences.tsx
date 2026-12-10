@@ -50,7 +50,7 @@ export default function PreferencesScreen() {
     setBusy(true);
     setServerError(null);
     try {
-      await savePreferences(prefs);
+      await savePreferences(prefs, session.mode);
       session.update({ preferences: prefs });
       // If the user is only editing (already onboarded), go back instead of moving forward.
       if (session.onboarded && router.canGoBack()) router.back();

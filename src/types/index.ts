@@ -23,7 +23,7 @@ export type Match = {
   id: string;
   name: string;
   age: number;
-  gender: 'Female' | 'Male';
+  gender: 'Female' | 'Male' | 'Other' | 'Prefer not to say';
   mode: Mode; // does this person need a room or have one?
   work: string; // "Software developer", "Student"...
   score: number; // the "97% Match" badge
@@ -71,4 +71,5 @@ export type LoginResult = {
   preferences?: Preferences;
   lifestyle?: Lifestyle;
   bio?: string;
+  photos?: string[];
 };
