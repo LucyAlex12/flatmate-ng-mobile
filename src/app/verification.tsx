@@ -110,7 +110,7 @@ export default function VerificationScreen() {
       )}
 
       {/* Only shown while testing with the fake server. */}
-      {USE_MOCK_SERVER ? <Text style={styles.devHint}>Testing: the code is {MOCK_OTP}</Text> : null}
+      {USE_MOCK_SERVER ? <Text style={styles.devHint}>Demo verification code: {MOCK_OTP}. No email is sent in local demo mode.</Text> : null}
     </Screen>
   );
 }
