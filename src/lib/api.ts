@@ -8,15 +8,17 @@ import type {
   Preferences,
   Profile,
 } from '@/types';
-import { API_URL, MOCK_USER_ID, USE_MOCK_SERVER } from './config';
+import { API_URL, USE_MOCK_SERVER } from './config';
+import { getSecret } from './localPersistence';
 import * as mock from './mockServer';
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
+  const token = await getSecret('flatmate.session.token.v1');
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
       'Content-Type': 'application/json',
-      'x-mock-user-id': MOCK_USER_ID, // who we are (the "table number")
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
   });
