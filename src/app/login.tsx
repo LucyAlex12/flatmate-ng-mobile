@@ -36,16 +36,21 @@ export default function LoginScreen() {
       const result = await login(email, password);
       session.update({
         token: result.token,
+        refreshToken: result.refreshToken,
         name: result.name,
         email: result.email,
+        phone: result.phone,
         onboarded: result.onboarded,
+        dateOfBirth: result.dateOfBirth ?? '',
+        gender: result.gender ?? '',
+        photos: result.photos ?? [],
         ...(result.mode ? { mode: result.mode } : {}),
         ...(result.preferences ? { preferences: result.preferences } : {}),
         ...(result.lifestyle ? { lifestyle: result.lifestyle } : {}),
         ...(result.bio ? { bio: result.bio } : {}),
       });
 
-      resetTo(router, result.onboarded ? '/matches' : '/mode');
+      resetTo(router, result.nextStep ?? '/matches');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Could not log in. Try again.');
     } finally {
@@ -80,7 +85,7 @@ export default function LoginScreen() {
       </Pressable>
 
       {USE_MOCK_SERVER ? (
-        <Text style={styles.devHint}>Demo account: demo@flatmate.ng / password123. New demo accounts are saved on this device.</Text>
+        <Text style={styles.devHint}>Local demo mode is available only when EXPO_PUBLIC_USE_MOCK_SERVER=true.</Text>
       ) : null}
     </Screen>
   );
