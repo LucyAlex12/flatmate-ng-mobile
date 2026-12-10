@@ -291,6 +291,7 @@ export async function mockLogin(email: string, password: string): Promise<LoginR
   if (!user || user.password !== password) throw new Error('Wrong email or password.');
   if (!user.verified) throw new Error('Please verify your email first.');
   currentEmail = user.email;
+  await persistMockDatabase();
   return {
     token: 'mock-token-' + user.email,
     name: user.name,
