@@ -80,7 +80,7 @@ export default function LoginScreen() {
       </Pressable>
 
       {USE_MOCK_SERVER ? (
-        <Text style={styles.devHint}>Testing: demo@flatmate.ng / password123</Text>
+        <Text style={styles.devHint}>Demo account: demo@flatmate.ng / password123. New demo accounts are saved on this device.</Text>
       ) : null}
     </Screen>
   );
