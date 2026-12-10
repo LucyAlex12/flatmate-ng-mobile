@@ -1,10 +1,13 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, View, Pressable } from 'react-native';
+import { useEffect } from 'react';
+import { ActivityIndicator, StyleSheet, Text, View, Pressable } from 'react-native';
 
 import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { Colors } from '@/constants/brand';
 import { useState } from 'react';
+import { resetTo } from '@/lib/navigation';
+import { useSession } from '@/lib/session';
 
 const SLIDES = [
   { glyph: '🔭', title: 'Discover A Better Way To Rent', body: 'Connect with people looking to share accommodation and split rental costs. Make finding a suitable co-tenant easier, more affordable and less stressful.' },
@@ -14,7 +17,21 @@ const SLIDES = [
 
 export default function WelcomeScreen() {
   const router = useRouter();
+  const session = useSession();
   const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    if (!session.ready || !session.token) return;
+    resetTo(router, session.onboarded ? '/matches' : '/mode');
+  }, [session.ready, session.token, session.onboarded, router]);
+
+  if (!session.ready || session.token) {
+    return (
+      <View style={styles.loading}>
+        <ActivityIndicator size="large" color={Colors.primary} />
+      </View>
+    );
+  }
   const slide = SLIDES[step];
   const last = step === SLIDES.length - 1;
 
@@ -72,6 +89,7 @@ export default function WelcomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  loading: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: Colors.background },
   topBar: { flexDirection: 'row', justifyContent: 'space-between', minHeight: 24 },
   skip: { color: Colors.muted, fontSize: 15, fontWeight: '600' },
   hero: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 14 },
