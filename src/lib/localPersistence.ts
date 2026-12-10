@@ -28,7 +28,7 @@ export async function getSecret(key: string): Promise<string | null> {
   try {
     if (Platform.OS === 'web') {
       if (typeof window === 'undefined') return null;
-      return window.sessionStorage.getItem(key);
+      return (key === 'flatmate.session.token.v1' ? window.localStorage : window.sessionStorage).getItem(key);
     }
     return await SecureStore.getItemAsync(key);
   } catch {
@@ -38,7 +38,7 @@ export async function getSecret(key: string): Promise<string | null> {
 
 export async function setSecret(key: string, value: string): Promise<void> {
   if (Platform.OS === 'web') {
-    if (typeof window !== 'undefined') window.sessionStorage.setItem(key, value);
+    if (typeof window !== 'undefined') (key === 'flatmate.session.token.v1' ? window.localStorage : window.sessionStorage).setItem(key, value);
     return;
   }
   await SecureStore.setItemAsync(key, value);
@@ -46,7 +46,7 @@ export async function setSecret(key: string, value: string): Promise<void> {
 
 export async function removeSecret(key: string): Promise<void> {
   if (Platform.OS === 'web') {
-    if (typeof window !== 'undefined') window.sessionStorage.removeItem(key);
+    if (typeof window !== 'undefined') (key === 'flatmate.session.token.v1' ? window.localStorage : window.sessionStorage).removeItem(key);
     return;
   }
   await SecureStore.deleteItemAsync(key);
