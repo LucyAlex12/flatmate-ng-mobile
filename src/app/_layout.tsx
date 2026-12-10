@@ -1,26 +1,38 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { ActivityIndicator, View } from 'react-native';
 
-import { SessionProvider } from '@/lib/session';
+import { SessionProvider, useSession } from '@/lib/session';
 
-export default function RootLayout() {
+function AppNavigator() {
+  const { ready } = useSession();
+
+  // Do not mount auth/onboarding routes until the stored session has been restored.
+  if (!ready) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FFFFFF' }}>
+        <ActivityIndicator size="large" color="#208AEF" />
+      </View>
+    );
+  }
+
   return (
-    // EXPLAIN: SessionProvider wraps everything, so every screen can call useSession().
-    <SessionProvider>
-      {/* Dark icons (clock, battery) on our white screens. */}
+    <>
       <StatusBar style="dark" />
-
-      {/* EXPLAIN: Stack = screens pile up like cards. router.push() adds one on top,
-          router.back() removes it, router.replace() swaps the top one. */}
       <Stack
         screenOptions={{
-          // Our screens draw their own header (StepHeader), so hide the default one.
           headerShown: false,
-          // Keeps the dark-mode starter background from showing between transitions.
           contentStyle: { backgroundColor: '#FFFFFF' },
         }}
       />
-      
+    </>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <SessionProvider>
+      <AppNavigator />
     </SessionProvider>
   );
 }
