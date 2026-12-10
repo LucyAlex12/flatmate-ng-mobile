@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import Storage from 'expo-sqlite/kv-store';
 import * as SecureStore from 'expo-secure-store';
 
-function webStorage(): Storage | null {
+function webStorage() {
   if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
   return window.localStorage;
 }
