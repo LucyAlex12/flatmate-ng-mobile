@@ -6,6 +6,7 @@ import { Button } from '@/components/Button';
 import { Screen } from '@/components/Screen';
 import { StepHeader } from '@/components/StepHeader';
 import { Colors } from '@/constants/brand';
+import { selectUserType } from '@/lib/api';
 import { useSession } from '@/lib/session';
 import type { Mode } from '@/types';
 
@@ -20,16 +21,29 @@ export default function ModeScreen() {
 
   // Start from what the user already picked (if they come back with the Back button).
   const [mode, setMode] = useState<Mode | null>(session.mode);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function onContinue() {
+  async function onContinue() {
     if (!mode) return;
-    session.update({ mode });
-    router.push('/preferences');
+    setBusy(true);
+    setError(null);
+    try {
+      await selectUserType(mode);
+      session.update({ mode });
+      router.push('/preferences');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Could not save your account type.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
-    <Screen footer={<Button title="Continue" onPress={onContinue} disabled={!mode} />}>
+    <Screen footer={<Button title="Continue" onPress={onContinue} disabled={!mode} loading={busy} />}>
       <StepHeader step={1} title="What brings you here?" subtitle="You can change this later in your profile." />
+
+      {error ? <Text style={styles.error}>{error}</Text> : null}
 
       {MODES.map((m) => {
         const selected = mode === m.value;
@@ -49,6 +63,7 @@ export default function ModeScreen() {
 }
 
 const styles = StyleSheet.create({
+  error: { color: Colors.error, fontSize: 14 },
   card: {
     borderWidth: 1.5,
     borderColor: Colors.softBorder,
